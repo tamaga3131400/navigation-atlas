@@ -444,7 +444,7 @@ async function handle(req: IncomingMessage, res: ServerResponse, db: DatabaseSyn
       };
       const { where, args } = buildWhere(params);
       const rows = db.prepare(`SELECT name, description, category, country, lon, lat FROM poi WHERE ${where} ORDER BY name LIMIT 200000`).all(...args) as any[];
-      const { body, mime, ext } = exportPois(format, toExportPois(rows));
+      const { body, mime, ext } = exportPois(format, toExportPois(rows), qp.get('excel') === '1');
       const fname = `atlas-export.${ext}`;
       res.writeHead(200, {
         'Content-Type': mime,

@@ -300,13 +300,16 @@ function exportModal() {
     <div class="field"><label>Format</label><select id="expFmt">${fmts.map((f) => `<option value="${f.id}">${esc(f.label)}</option>`).join('')}</select></div>
     <div class="field"><label>Umfang</label>
       <select id="expScope"><option value="filter">Aktuelle Filterauswahl (${state.total.toLocaleString('de')})</option><option value="all">Alle POIs (${state.stats.total.toLocaleString('de')})</option></select></div>
-    <p class="muted">Der Download startet im Browser. Bei „Aktuelle Filterauswahl" werden Suche, Kategorie, Land und Quelle berücksichtigt.</p>`,
+    <div class="field"><label class="chk"><input type="checkbox" id="expExcel" checked /> Excel-Format (Semikolon + BOM, deutsches Gebietsschema)</label></div>
+    <p class="muted">Der Download startet im Browser. Bei „Aktuelle Filterauswahl" werden Suche, Kategorie, Land und Quelle berücksichtigt.
+    Das Excel-Format gilt für CSV; ohne Haken wird Standard-Komma-CSV (UTF-8 mit BOM) ausgegeben.</p>`,
     `<button id="expGo" class="primary">⬇ Download</button>`);
   el.querySelector('#expGo').onclick = () => {
     const fmt = el.querySelector('#expFmt').value;
     const scope = el.querySelector('#expScope').value;
     const p = scope === 'filter' ? filterParams() : new URLSearchParams();
     p.set('format', fmt);
+    if (el.querySelector('#expExcel').checked) p.set('excel', '1');
     window.location = '/api/export?' + p.toString();
     close(); toast('Export gestartet', 'ok');
   };

@@ -42,7 +42,17 @@ export function toCsv(pois: ExportPoi[]): string {
   const lines = pois.map((p) =>
     [csvCell(label(p)), csvCell(p.description), csvCell(p.category), csvCell(p.country ?? ''), p.lon, p.lat].join(','),
   );
-  return [head, ...lines].join('\n') + '\n';
+  // UTF-8 BOM, damit Excel/Numbers die Kodierung korrekt erkennen.
+  return '\uFEFF' + [head, ...lines].join('\n') + '\n';
+}
+
+// Excel-freundliche Variante (deutsches Gebietsschema): Semikolon-Trennung + BOM.
+export function toCsvExcel(pois: ExportPoi[]): string {
+  const head = 'name;description;category;country;lon;lat';
+  const lines = pois.map((p) =>
+    [csvCell(label(p)), csvCell(p.description), csvCell(p.category), csvCell(p.country ?? ''), p.lon, p.lat].join(';'),
+  );
+  return '\uFEFF' + [head, ...lines].join('\r\n') + '\r\n';
 }
 
 export function toGarmin(pois: ExportPoi[]): string {
@@ -135,10 +145,10 @@ export function toUpi(pois: ExportPoi[], categoryName = 'Atlas POI', iconName = 
   return Buffer.concat(chunks);
 }
 
-export function exportPois(format: ExportFormat, pois: ExportPoi[]): { body: Buffer | string; mime: string; ext: string } {
+export function exportPois(format: ExportFormat, pois: ExportPoi[], excel = false): { body: Buffer | string; mime: string; ext: string } {
   switch (format) {
     case 'csv':
-      return { body: toCsv(pois), mime: 'text/csv; charset=utf-8', ext: 'csv' };
+      return { body: excel ? toCsvExcel(pois) : toCsv(pois), mime: 'text/csv; charset=utf-8', ext: 'csv' };
     case 'garmin':
       return { body: toGarmin(pois), mime: 'text/csv; charset=utf-8', ext: 'csv' };
     case 'geojson':

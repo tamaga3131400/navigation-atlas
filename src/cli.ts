@@ -135,7 +135,7 @@ if (cmd === 'serve') {
     if (args.q) { clauses.push('(name LIKE ? OR description LIKE ?)'); a.push(`%${args.q}%`, `%${args.q}%`); }
     const rows = db.prepare(`SELECT name, description, category, country, lon, lat FROM poi WHERE ${clauses.join(' AND ')} ORDER BY name`).all(...a) as any[];
     const pois = rows.map((r) => ({ name: r.name, description: r.description, category: r.category, country: r.country, lon: r.lon, lat: r.lat }));
-    const { body, ext } = exportPois(format, pois);
+    const { body, ext } = exportPois(format, pois, args.excel === 'true');
     const out = args.out ?? `atlas-export.${ext}`;
     writeFileSync(out, body);
     console.log(`${pois.length} POIs nach ${out} exportiert (Format: ${format}).`);
