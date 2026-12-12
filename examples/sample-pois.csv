@@ -1,0 +1,9 @@
+name,description,category,country,lon,lat
+Hagia Sophia (Ayasofya),Istanbul Türkei,mosque,TR,28.9802,41.0086
+Blaue Moschee (Sultan Ahmed),Istanbul Türkei,mosque,TR,28.9768,41.0054
+DITIB-Zentralmoschee Köln,Köln-Ehrenfeld Deutschland,mosque,DE,6.9060,50.9720
+Hassan-II.-Moschee,Casablanca Marokko,mosque,MA,-7.6325,33.6083
+Taj Mahal,Agra Indien (Mausoleum),tomb,IN,78.0421,27.1751
+Grenzübergang Kapıkule,Bulgarien–Türkei,border_crossing,TR,26.3600,41.7200
+Beispiel-Blitzer A3,Beispielkoordinate Autobahn A3 (DE),speedcam_fixed,DE,8.5500,50.0500
+Beispiel-Rotlichtblitzer,Beispielkoordinate Amsterdam (NL),redlight,NL,4.8950,52.3700

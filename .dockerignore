@@ -1,0 +1,9 @@
+data/
+node_modules/
+backup/
+.git/
+*.db
+*.db-shm
+*.db-wal
+.DS_Store
+*.log

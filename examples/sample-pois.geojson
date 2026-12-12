@@ -1,0 +1,27 @@
+{
+  "type": "FeatureCollection",
+  "license": "CC0-1.0 (approximate coordinates of public landmarks; self-authored example data)",
+  "features": [
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [28.9802, 41.0086] }, "properties": { "name": "Hagia Sophia (Ayasofya)", "description": "Istanbul, Türkei", "category": "mosque", "country": "TR" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [28.9768, 41.0054] }, "properties": { "name": "Blaue Moschee (Sultan Ahmed)", "description": "Istanbul, Türkei", "category": "mosque", "country": "TR" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [28.9639, 41.0162] }, "properties": { "name": "Süleymaniye-Moschee", "description": "Istanbul, Türkei", "category": "mosque", "country": "TR" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-7.6325, 33.6083] }, "properties": { "name": "Hassan-II.-Moschee", "description": "Casablanca, Marokko", "category": "mosque", "country": "MA" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [54.4750, 24.4128] }, "properties": { "name": "Scheich-Zayid-Moschee", "description": "Abu Dhabi, VAE", "category": "mosque", "country": "AE" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [73.0372, 33.7295] }, "properties": { "name": "Faisal-Moschee", "description": "Islamabad, Pakistan", "category": "mosque", "country": "PK" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [6.9060, 50.9720] }, "properties": { "name": "DITIB-Zentralmoschee Köln", "description": "Köln-Ehrenfeld, Deutschland", "category": "mosque", "country": "DE" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-4.7794, 37.8789] }, "properties": { "name": "Mezquita von Córdoba", "description": "Córdoba, Spanien", "category": "mosque", "country": "ES" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [35.2358, 31.7761] }, "properties": { "name": "Al-Aqsa-Moschee", "description": "Jerusalem / Palästina", "category": "mosque", "country": "PS" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [101.6890, 2.9361] }, "properties": { "name": "Putra-Moschee", "description": "Putrajaya, Malaysia", "category": "mosque", "country": "MY" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [106.8310, -6.1701] }, "properties": { "name": "Istiqlal-Moschee", "description": "Jakarta, Indonesien", "category": "mosque", "country": "ID" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [43.8742, 34.2058] }, "properties": { "name": "Große Moschee von Samarra", "description": "Samarra, Irak", "category": "mosque", "country": "IQ" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [78.0421, 27.1751] }, "properties": { "name": "Taj Mahal", "description": "Agra, Indien (Mausoleum)", "category": "tomb", "country": "IN" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [53.1672, 30.1936] }, "properties": { "name": "Grab des Kyros", "description": "Pasargadae, Iran", "category": "tomb", "country": "IR" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [27.4241, 37.0383] }, "properties": { "name": "Mausoleum von Halikarnassos (Stätte)", "description": "Bodrum, Türkei", "category": "tomb", "country": "TR" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [26.3600, 41.7200] }, "properties": { "name": "Grenzübergang Kapıkule", "description": "Bulgarien–Türkei", "category": "border_crossing", "country": "TR" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-1.7800, 43.3500] }, "properties": { "name": "Grenzübergang Hendaye/Irun", "description": "Frankreich–Spanien", "category": "border_crossing", "country": "FR" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [11.5000, 47.0000] }, "properties": { "name": "Grenzübergang Brenner", "description": "Österreich–Italien", "category": "border_crossing", "country": "AT" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [8.5500, 50.0500] }, "properties": { "name": "Beispiel-Blitzer A3", "description": "Beispielkoordinate, Autobahn A3 (DE)", "category": "speedcam_fixed", "country": "DE", "maxspeed": "120" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-0.3000, 51.5000] }, "properties": { "name": "Beispiel-Blitzer M25", "description": "Beispielkoordinate, M25 (GB)", "category": "speedcam_fixed", "country": "GB", "maxspeed": "70" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [4.8950, 52.3700] }, "properties": { "name": "Beispiel-Rotlichtblitzer", "description": "Beispielkoordinate, Amsterdam (NL)", "category": "redlight", "country": "NL" } }
+  ]
+}
