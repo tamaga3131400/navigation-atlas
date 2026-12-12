@@ -1,6 +1,7 @@
-import { writeFileSync, readFileSync } from 'node:fs';
+import { writeFileSync, readFileSync, existsSync, unlinkSync } from 'node:fs';
 import { join } from 'node:path';
-import { openDb, now, tx, ATLAS_ROOT } from './db.ts';
+import { execSync } from 'node:child_process';
+import { openDb, now, tx, ATLAS_ROOT, DATA_DIR } from './db.ts';
 import { ingest, bulkMergeNearDups, makeCtx, mergePoint } from './ingest.ts';
 import { parseByExtension } from './parse/index.ts';
 import { assignCountries } from './country-assign.ts';
@@ -45,6 +46,27 @@ const args = parseArgs(process.argv.slice(3));
 
 if (cmd === 'serve') {
   startServer(args.port ? Number(args.port) : undefined);
+} else if (cmd === 'stop') {
+  const port = Number(args.port ?? process.env.PORT ?? 8787);
+  const pidFile = join(DATA_DIR, 'server.pid');
+  const alive = (p: number) => { try { process.kill(p, 0); return true; } catch { return false; } };
+  let pids: number[] = [];
+  if (existsSync(pidFile)) {
+    const p = Number(readFileSync(pidFile, 'utf8').trim());
+    if (p && alive(p)) pids = [p];
+  }
+  if (!pids.length) {
+    try {
+      pids = execSync(`lsof -ti :${port}`, { encoding: 'utf8' }).trim().split('\n').map(Number).filter((n) => n && alive(n));
+    } catch { /* kein Listener */ }
+  }
+  if (!pids.length) {
+    console.log(`Kein laufender Server auf Port ${port} gefunden.`);
+  } else {
+    for (const p of pids) { try { process.kill(p, 'SIGTERM'); } catch { /* ignore */ } }
+    try { unlinkSync(pidFile); } catch { /* ignore */ }
+    console.log(`Server gestoppt (PID ${pids.join(', ')}) auf Port ${port}.`);
+  }
 } else if (cmd === 'ingest') {
   const db = openDb();
   try {
@@ -147,6 +169,7 @@ if (cmd === 'serve') {
   node src/cli.ts ingest                          Alle Quelldateien katalogisieren + importieren + konsolidieren
   node src/cli.ts stats                           Statistiken anzeigen
   node src/cli.ts serve [--port=8787]             WebUI starten (http://127.0.0.1:8787)
+  node src/cli.ts stop [--port=8787]              Laufenden Server stoppen (PID-File/Port)
   node src/cli.ts osm [--countries=DE,TR] [--categories=mosque,speedcam,redlight] [--endpoint=URL]
   node src/cli.ts merge-dups                      Alle offenen Duplikat-Vorschläge zusammenführen
   node src/cli.ts assign-countries                POIs ohne Land per Koordinaten einem Land zuordnen

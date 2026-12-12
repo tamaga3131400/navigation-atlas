@@ -1,8 +1,8 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
-import { readFileSync, statSync, existsSync } from 'node:fs';
+import { readFileSync, statSync, existsSync, writeFileSync, unlinkSync } from 'node:fs';
 import { join, extname, normalize } from 'node:path';
 import type { DatabaseSync } from 'node:sqlite';
-import { openDb, now, tx, logChange, getMeta, setMeta, ATLAS_ROOT, DB_PATH } from './db.ts';
+import { openDb, now, tx, logChange, getMeta, setMeta, ATLAS_ROOT, DB_PATH, DATA_DIR } from './db.ts';
 import { CATEGORY_LABEL, CATEGORIES, type Category } from './types.ts';
 import { displayName, cleanText, dedupKey, distanceM } from './normalize.ts';
 import { parseByExtension } from './parse/index.ts';
@@ -462,14 +462,21 @@ async function handle(req: IncomingMessage, res: ServerResponse, db: DatabaseSyn
 
 export function startServer(port = PORT): void {
   const db = openDb();
+  const pidFile = join(DATA_DIR, 'server.pid');
   const server = createServer((req, res) => {
     handle(req, res, db).catch((e) => sendJson(res, 500, { error: (e as Error).message }));
   });
+  const cleanup = () => {
+    try { unlinkSync(pidFile); } catch {}
+  };
+  process.on('SIGINT', () => { cleanup(); server.close(); db.close(); process.exit(0); });
+  process.on('SIGTERM', () => { cleanup(); server.close(); db.close(); process.exit(0); });
   server.listen(port, HOST, () => {
+    try { writeFileSync(pidFile, String(process.pid)); } catch {}
     const shown = HOST === '0.0.0.0' ? `http://localhost:${port}` : `http://${HOST}:${port}`;
     console.log(`\n🗺️  Navigation Atlas läuft auf ${shown} (Bind: ${HOST})`);
     console.log(`   SQLite: ${DB_PATH}`);
     if (AUTH) console.log('   Basic-Auth aktiv (ATLAS_AUTH).');
-    console.log('   Stoppen mit Ctrl+C.\n');
+    console.log('   Stoppen: Ctrl+C (im Terminal) oder `node src/cli.ts stop`.\n');
   });
 }
