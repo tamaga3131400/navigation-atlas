@@ -1,0 +1,16 @@
+services:
+  atlas:
+    build: .
+    ports:
+      - "8787:8787"
+    environment:
+      ATLAS_HOST: "0.0.0.0"
+      PORT: "8787"
+      # Optional: Basic-Auth für öffentlichen Betrieb aktivieren:
+      # ATLAS_AUTH: "benutzer:passwort"
+    volumes:
+      - atlas-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  atlas-data:

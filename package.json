@@ -1,0 +1,15 @@
+{
+  "name": "navigation-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "POI-Atlas: konsolidiert Navigations-Quelldateien in SQLite, mit Finder-WebUI, Karte, Import/Export und OSM-Refresh.",
+  "engines": { "node": ">=22.6" },
+  "scripts": {
+    "ingest": "node src/cli.ts ingest",
+    "osm": "node src/cli.ts osm",
+    "serve": "node src/cli.ts serve",
+    "export": "node src/cli.ts export",
+    "stats": "node src/cli.ts stats"
+  }
+}

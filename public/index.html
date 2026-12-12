@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Navigation Atlas</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="app.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <header id="toolbar">
+    <div class="brand">🗺️ Navigation&nbsp;Atlas</div>
+    <input id="search" type="search" placeholder="Suchen: Name, Adresse, Ort …" autocomplete="off" />
+    <div class="view-toggle" id="viewToggle">
+      <button data-view="list" class="active" title="Listenansicht">☰ Liste</button>
+      <button data-view="split" title="Liste + Karte">◫ Split</button>
+      <button data-view="map" title="Kartenansicht">🗺 Karte</button>
+    </div>
+    <div class="actions">
+      <button id="btnImport" class="primary">⬆ Import</button>
+      <button id="btnExport">⬇ Export</button>
+      <button id="btnOsm">🌐 OSM-Refresh</button>
+      <button id="btnDups">⧉ Duplikate <span id="dupBadge" class="badge"></span></button>
+      <button id="btnSources">🗂 Quellen</button>
+    </div>
+  </header>
+
+  <div id="main">
+    <aside id="sidebar">
+      <div class="filter-group">
+        <h3>Kategorien</h3>
+        <ul id="catFilters" class="filter-list"></ul>
+      </div>
+      <div class="filter-group">
+        <h3>Länder</h3>
+        <ul id="countryFilters" class="filter-list scroll"></ul>
+      </div>
+      <div class="filter-group">
+        <h3>Quelle</h3>
+        <select id="sourceFilter"><option value="">Alle Quellen</option></select>
+      </div>
+      <div class="filter-group">
+        <label class="chk"><input type="checkbox" id="showDeleted" /> Gelöschte anzeigen</label>
+        <button id="btnResetFilters" class="link">Filter zurücksetzen</button>
+        <button id="btnAssignCountries" class="link" title="POIs ohne Land per Koordinaten einem Land zuordnen (offline, Natural Earth)">🌍 Länder per Koordinaten zuordnen</button>
+      </div>
+    </aside>
+
+    <section id="content" class="view-list">
+      <div id="listView">
+        <div class="list-head">
+          <span id="resultCount"></span>
+          <span class="spacer"></span>
+          <label>Sortieren:
+            <select id="sortSelect">
+              <option value="name">Name</option>
+              <option value="category">Kategorie</option>
+              <option value="country">Land</option>
+              <option value="updated_at">Aktualisiert</option>
+              <option value="lon">Längengrad</option>
+              <option value="lat">Breitengrad</option>
+            </select>
+          </label>
+          <button id="sortDir" title="Richtung">▲</button>
+        </div>
+        <div class="table-wrap">
+          <table id="poiTable">
+            <thead>
+              <tr>
+                <th data-sort="name">Name</th>
+                <th data-sort="category">Kategorie</th>
+                <th data-sort="country">Land</th>
+                <th>Koordinaten</th>
+                <th title="Anzahl Quelldateien">Quellen</th>
+                <th data-sort="updated_at">Aktualisiert</th>
+              </tr>
+            </thead>
+            <tbody id="poiBody"></tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <button id="prevPage">‹ Zurück</button>
+          <span id="pageInfo"></span>
+          <button id="nextPage">Weiter ›</button>
+        </div>
+      </div>
+      <div id="mapView"><div id="map"></div></div>
+    </section>
+
+    <aside id="detail">
+      <div id="detailEmpty" class="empty">Wähle einen Eintrag aus der Liste oder Karte, um Details, Herkunft und Bearbeitung zu sehen.</div>
+      <div id="detailContent" hidden></div>
+    </aside>
+  </div>
+
+  <footer id="statusbar">
+    <span id="statLine"></span>
+    <span class="spacer"></span>
+    <span id="attribution" class="muted"></span>
+  </footer>
+
+  <div id="modalRoot"></div>
+  <div id="toast"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Private Inhalte – NICHT veröffentlichen:
+data/
+backup/
+*.db
+*.db-shm
+*.db-wal
+
+# Build/OS:
+node_modules/
+.DS_Store
+*.log
+Thumbs.db

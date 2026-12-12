@@ -1,0 +1,34 @@
+MIT License
+
+Copyright (c) 2026 Navigation Atlas contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Kurzfassung (Deutsch): Nutzen, Kopieren, Ändern, Zusammenführen, Veröffentlichen,
+Weitergeben und auch **kommerziell/finanziell verwerten** (z. B. Verkauf, SaaS, Einbau in
+Produkte) ist erlaubt. Einzige Pflicht: obigen Copyright- und Lizenzvermerk beibehalten.
+Keine Gewährleistung, keine Haftung. Kein Copyleft – abgeleitete Werke dürfen unter
+eigener Lizenz stehen.
+
+---
+Hinweis zu Daten (nicht Teil der Software-Lizenz):
+- Beispiel-POIs in examples/ sind CC0 (frei nutzbar).
+- OpenStreetMap-Daten (via OSM-Refresh) stehen unter ODbL; Attribution erforderlich.
+- Natural-Earth-Ländergrenzen in assets/ sind gemeinfrei (public domain).
+- Eigene/importierte Quelldaten unterliegen der Lizenz der jeweiligen Quelle.
